@@ -29,9 +29,8 @@ export const IntrospectedFilterGuesser = ({
     if (schema) {
       schemaAnalyzer
         .getFiltersParametersFromSchema(schema)
-        .then((parameters) => {
-          setFiltersParameters(parameters);
-        });
+        .then(setFiltersParameters)
+        .catch(() => {});
     }
   }, [schema, schemaAnalyzer]);
 

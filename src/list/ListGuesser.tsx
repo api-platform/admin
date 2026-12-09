@@ -89,9 +89,10 @@ export const IntrospectedListGuesser = ({
 
   useEffect(() => {
     if (schema) {
-      schemaAnalyzer.getOrderParametersFromSchema(schema).then((parameters) => {
-        setOrderParameters(parameters);
-      });
+      schemaAnalyzer
+        .getOrderParametersFromSchema(schema)
+        .then(setOrderParameters)
+        .catch(() => {});
     }
   }, [schema, schemaAnalyzer]);
 
