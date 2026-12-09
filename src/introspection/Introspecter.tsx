@@ -31,14 +31,10 @@ const Introspecter = ({
           const result = (target[key] as Function).apply(target, args);
 
           if (result && typeof result.then === 'function') {
-            return result.catch((e: Error) => {
-              logoutIfAccessDenied(e).then((loggedOut) => {
-                if (loggedOut) {
-                  return;
-                }
+            return result.catch(async (e: Error) => {
+              await logoutIfAccessDenied(e);
 
-                throw e;
-              });
+              throw e;
             });
           }
 
